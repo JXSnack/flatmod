@@ -20,6 +20,7 @@ func main() {
 	verbose := globalFlags.Bool("v", false, "print more information")
 	gitHTTPS := globalFlags.Bool("git-https", false, "use https instead of ssh for git connections")
 	noCache := globalFlags.Bool("no-cache", false, "disable cache reading and writing")
+	noMemCache := globalFlags.Bool("no-mem-cache", false, "disables memory storage of the cache's filesystem lookups")
 	noUpdate := globalFlags.Bool("no-update", false, "disable update checking")
 
 	// find command beginning
@@ -58,6 +59,7 @@ func main() {
 	helper.Verbose = *verbose
 	helper.ForceGitHTTPS = *gitHTTPS
 	helper.CacheEnabled = !*noCache
+	helper.MemCacheEnabled = !*noMemCache
 
 	// check update
 	if !*noUpdate {

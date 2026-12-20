@@ -22,13 +22,13 @@ func GetChecksum(path string) ([16]byte, error) {
 		return [16]byte{}, fmt.Errorf("cache isn't initialized, skipping GetChecksum for %q", path)
 	}
 
-	if !helper.CacheEnabled {
-		return [16]byte{}, fmt.Errorf("cache is disabled")
-	}
-
 	// check cache
 	if checksum, ok := cachedChecksums[path]; ok {
 		return checksum, nil
+	}
+
+	if !helper.CacheEnabled {
+		return [16]byte{}, fmt.Errorf("cache is disabled")
 	}
 
 	// check disk

@@ -14,6 +14,12 @@ func Write(path string, checksum [16]byte, data []byte) error {
 		return fmt.Errorf("cache isn't initialized, skipping write for %q", path)
 	}
 
+	cachedChecksums[path] = checksum
+
+	if helper.MemCacheEnabled {
+		memCache[path] = data
+	}
+
 	if !helper.CacheEnabled {
 		return nil
 	}
@@ -41,6 +47,5 @@ func Write(path string, checksum [16]byte, data []byte) error {
 		return fmt.Errorf("failed checksum write: %w", err)
 	}
 
-	cachedChecksums[path] = checksum
 	return nil
 }
