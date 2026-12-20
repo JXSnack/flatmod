@@ -102,6 +102,7 @@ func (w *Workspace) Generate() error {
 			}
 
 			content := modfile.FillProperties(w.File, string(data), w.Follow.Config.FacetPlatform)
+			content = FillProperties(w, content)
 
 			if err := os.WriteFile(path, []byte(content), 0755); err != nil {
 				return fmt.Errorf("workspace: %w", err)

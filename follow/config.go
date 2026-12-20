@@ -32,6 +32,13 @@ type Config struct {
 
 	// Init dependencies are used on flatmod project init and never regenerated
 	Init Dependencies `json:"init"`
+
+	// Gradle is a collection of some Gradle settings
+	Gradle struct {
+		// DependencyImpl is how dependencies are implemented in the gradle.build file.
+		// The first parameter (e.g. %s) is replaced with the correctly gradle-formatted path.
+		DependencyImpl string `json:"dependencyImpl"`
+	} `json:"gradle"`
 }
 
 type Dependencies struct {
