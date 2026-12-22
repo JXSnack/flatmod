@@ -40,12 +40,8 @@ func formatDependencyProperties(file *File) string {
 }
 
 func formatModId(wd string) string {
-	// remove illegal characters
 	id := helper.ReValidId.ReplaceAllString(filepath.Base(wd), "_")
-
-	// replace capitals with lowercase and an underscore before
-	id = helper.Capitals.ReplaceAllString(id, "_$1")
-	id = strings.ToLower(id)
+	id = helper.ToSnakeCase(id)
 
 	return id
 }
