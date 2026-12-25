@@ -36,17 +36,12 @@ func FindCycles(nodes map[string][]string) []Cycle {
 
 	// find groups
 	var cycles []Cycle
-	for _, component := range topo.TarjanSCC(g) {
-		if len(component) < 2 {
-			continue
+	for _, path := range topo.DirectedCyclesIn(g) {
+		cycle := make(Cycle, len(path))
+		for i, node := range path {
+			cycle[i] = names[node.ID()]
 		}
-
-		group := make([]string, len(component))
-		for i, node := range component {
-			group[i] = names[node.ID()]
-		}
-		slices.Sort(group)
-		cycles = append(cycles, group)
+		cycles = append(cycles, cycle)
 	}
 
 	// ensure consistent error order
