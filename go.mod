@@ -8,7 +8,10 @@ require github.com/otiai10/copy v1.14.1
 
 require github.com/go-git/go-git/v5 v5.19.3
 
-require github.com/magiconair/properties v1.18.13
+require (
+	github.com/magiconair/properties v1.18.13
+	gonum.org/v1/gonum v0.18.0
+)
 
 require (
 	dario.cat/mergo v1.0.0 // indirect
@@ -29,7 +32,7 @@ require (
 	github.com/xanzy/ssh-agent v0.3.3 // indirect
 	golang.org/x/crypto v0.56.0 // indirect
 	golang.org/x/net v0.57.0 // indirect
-	golang.org/x/sync v0.8.0 // indirect
+	golang.org/x/sync v0.20.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
