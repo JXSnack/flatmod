@@ -2,9 +2,32 @@ package lint
 
 import (
 	"bufio"
+	"fmt"
 	"io"
 	"strings"
 )
+
+// ScanPackage scans the first lines to see which package it is
+func ScanPackage(r io.Reader) (string, error) {
+	scanner := bufio.NewScanner(r)
+
+	for scanner.Scan() {
+		stmt := strings.TrimSpace(scanner.Text())
+		if IsEmptyOrComment(stmt) {
+			continue
+		}
+
+		if !strings.HasPrefix(stmt, "package ") {
+			return "", fmt.Errorf("reader does not start with \"package\"")
+		}
+
+		pkg := strings.TrimPrefix(stmt, "package ")
+		pkg = strings.TrimSuffix(pkg, ";")
+		return pkg, nil
+	}
+
+	return "", fmt.Errorf("empty scanner")
+}
 
 // ScanImports gets all import statements from a Java file and stops reading after the
 // import block.
