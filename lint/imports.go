@@ -22,6 +22,10 @@ func ScanImports(r io.Reader) []string {
 			}
 
 			stmt = strings.TrimSpace(stmt)
+			if stmt == "" {
+				continue
+			}
+
 			if !strings.HasPrefix(stmt, "import ") {
 				nextOk = false
 				continue
