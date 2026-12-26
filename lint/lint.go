@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/JXSnack/flatmod/cyclic"
+	"github.com/JXSnack/flatmod/modfile"
 )
 
 // Lint lints the given files and returns a list of errors
@@ -51,4 +52,14 @@ func Lint(files []File) []string {
 	}
 
 	return errs
+}
+
+// LintModfile uses Lint but removes a little boilerplate
+func LintModfile(file *modfile.File, wd string) ([]string, error) {
+	javaFiles, err := FindFiles(file, wd)
+	if err != nil {
+		return nil, err
+	}
+
+	return Lint(javaFiles), nil
 }

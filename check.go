@@ -15,4 +15,7 @@ func Check() {
 	if file == nil {
 		os.Exit(1)
 	}
+
+	// lint
+	Lint(file, path)
 }

@@ -20,6 +20,9 @@ func Build() {
 		os.Exit(1)
 	}
 
+	// lint
+	Lint(file, path)
+
 	// make workspace
 	workspace, err := gradle.NewWorkspace(file)
 	if err != nil {

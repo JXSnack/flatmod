@@ -9,6 +9,7 @@ import (
 	"github.com/JXSnack/flatmod/cache"
 	"github.com/JXSnack/flatmod/follow"
 	"github.com/JXSnack/flatmod/helper"
+	"github.com/JXSnack/flatmod/lint"
 	"github.com/JXSnack/flatmod/modfile"
 	"github.com/JXSnack/flatmod/updater"
 )
@@ -140,4 +141,20 @@ func GetMod(path string) (*modfile.File, follow.Config) {
 
 func PathFlag(set *flag.FlagSet) *string {
 	return set.String("p", "", "the path to the flatmod file in case of multiple files")
+}
+
+// Lint does linting and kills itself on any errors
+func Lint(file *modfile.File, wd *string) {
+	fmtErrs, err := lint.LintModfile(file, *wd)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "flatmod: linting: %v\n", err)
+		os.Exit(1)
+	}
+	for _, fmtErr := range fmtErrs {
+		fmt.Fprintf(os.Stderr, "%s\n", fmtErr)
+	}
+
+	if len(fmtErrs) > 0 {
+		os.Exit(1)
+	}
 }
