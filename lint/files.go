@@ -57,10 +57,14 @@ func NewFileFromReader(path string, reader io.Reader) (File, error) {
 
 // FindFiles finds all files belonging to a project defined in a modfile. Restrictions set by
 // the modfile, such as ignored files/directories, are respected and not read.
-func FindFiles(file *modfile.File) ([]File, error) {
+func FindFiles(file *modfile.File, wd string) ([]File, error) {
+	if wd == "" {
+		wd = "."
+	}
+
 	files := make([]File, 0)
 
-	err := filepath.WalkDir("", func(path string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(wd, func(path string, d fs.DirEntry, err error) error {
 		// skip files in ignored paths
 		for _, ignored := range file.IgnoredPaths {
 			if strings.HasPrefix(path, filepath.FromSlash(ignored)) {
