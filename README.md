@@ -7,17 +7,20 @@
 </h1>
 
 > [!IMPORTANT]
-> Flatmod is still in development and undergoing constant breaking changes. Do not use it for
-> serious projects.
+> Flatmod is still in development and undergoing changes, however none of them should break your
+> architecture if you decide to use it. It is stable enough to try.
 
 An opinionated reimagination of the Minecraft modding toolchain, to ease coordination of
 multiple developers on small projects and streamline multiloader development. It's designed for
 users experienced with modding working in teams.
 
-Flatmod removes common chores like build scripts and dependency version upkeep by letting you
-configure follow-repositories, encouraging the spread of independent features over multiple mods.
-In turn, code becomes less intertwined, dependent and testable. Other developers can quickly 
-find where changes should be made and can be assured that they have the intended effect everywhere.
+Flatmod enforces a flat code structure. In turn, code becomes less intertwined, less dependent and
+more testable. Other developers can quickly find where changes should be made and can be assured 
+that they have the intended effect everywhere.
+
+Using its own build system, Flatmod removes common chores like build scripts and dependency version
+upkeep by letting you configure follow-repositories, encouraging the spread of independent features 
+over multiple mods.
 
 Usage can be found at [wiki.snackbag.net/flatmod](https://wiki.snackbag.net/flatmod).
 
@@ -28,7 +31,7 @@ Usage can be found at [wiki.snackbag.net/flatmod](https://wiki.snackbag.net/flat
 - Manual IntelliJ directory marking or similar project-related changes
 - Run with debugger
 - Java comment preprocessor
-- No more cyclic package imports
+- Multiversion support
 
 ## Honorable mentions
 
