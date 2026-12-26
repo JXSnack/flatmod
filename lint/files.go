@@ -14,8 +14,9 @@ import (
 
 // File represents a minimal version of a Java source file
 type File struct {
-	Path   string
-	Access []Package // Access is all packages the file imports
+	Path    string
+	Package string
+	Access  []Package // Access is all packages the file imports
 }
 
 // NewFileFromReader makes a new File struct based on the content of a Java file.
@@ -23,7 +24,14 @@ func NewFileFromReader(path string, reader io.Reader) File {
 	file := File{Path: path, Access: make([]Package, 0)}
 	scanner := bufio.NewScanner(reader)
 
-	// make access
+	// get package
+	var err error
+	file.Package, err = ScanPackage(scanner)
+	if err != nil {
+		return file, fmt.Errorf("making file %s: %w", path, err)
+	}
+
+	// make access and ignore double package imports
 	takenNames := make([]string, 0)
 	scannedImports, err := ScanImports(scanner)
 	if err != nil {
