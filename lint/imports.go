@@ -22,8 +22,11 @@ func ScanPackage(scanner *bufio.Scanner) (string, error) {
 		pkg = strings.TrimSuffix(pkg, ";")
 		return pkg, nil
 	}
+	if err := scanner.Err(); err != nil {
+		return "", fmt.Errorf("scanning packages: %w", err)
+	}
 
-	return "", fmt.Errorf("empty scanner")
+	return "", fmt.Errorf("scanning packages: empty scanner")
 }
 
 // ScanImports gets all import statements from a Java file and stops reading after the
@@ -61,5 +64,9 @@ func ScanImports(scanner *bufio.Scanner) ([]string, error) {
 		}
 	}
 
-	return imports
+	if err := scanner.Err(); err != nil {
+		return nil, fmt.Errorf("scanning imports: %w", err)
+	}
+
+	return imports, nil
 }

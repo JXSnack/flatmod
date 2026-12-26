@@ -2,6 +2,7 @@ package lint
 
 import (
 	"bufio"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -20,7 +21,7 @@ type File struct {
 }
 
 // NewFileFromReader makes a new File struct based on the content of a Java file.
-func NewFileFromReader(path string, reader io.Reader) File {
+func NewFileFromReader(path string, reader io.Reader) (File, error) {
 	file := File{Path: path, Access: make([]Package, 0)}
 	scanner := bufio.NewScanner(reader)
 
