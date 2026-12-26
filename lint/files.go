@@ -78,7 +78,10 @@ func FindFiles(file *modfile.File, wd string) ([]File, error) {
 			return err
 		}
 
-		scannedFile := NewFileFromReader(path, bufio.NewReader(openFile))
+		scannedFile, err := NewFileFromReader(path, bufio.NewReader(openFile))
+		if err != nil {
+			return err
+		}
 		files = append(files, scannedFile)
 		return nil
 	})
