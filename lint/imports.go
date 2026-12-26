@@ -22,7 +22,7 @@ func ScanImports(r io.Reader) []string {
 			}
 
 			stmt = strings.TrimSpace(stmt)
-			if stmt == "" {
+			if IsEmptyOrComment(stmt) {
 				continue
 			}
 
