@@ -72,6 +72,14 @@ func FindFiles(file *modfile.File, wd string) ([]File, error) {
 			}
 		}
 
+		if d.IsDir() {
+			return nil
+		}
+
+		if !strings.HasSuffix(path, ".java") {
+			return nil
+		}
+
 		// read file
 		openFile, err := os.Open(path)
 		if err != nil {
