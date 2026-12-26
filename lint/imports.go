@@ -3,14 +3,11 @@ package lint
 import (
 	"bufio"
 	"fmt"
-	"io"
 	"strings"
 )
 
 // ScanPackage scans the first lines to see which package it is
-func ScanPackage(r io.Reader) (string, error) {
-	scanner := bufio.NewScanner(r)
-
+func ScanPackage(scanner *bufio.Scanner) (string, error) {
 	for scanner.Scan() {
 		stmt := strings.TrimSpace(scanner.Text())
 		if IsEmptyOrComment(stmt) {
@@ -31,9 +28,7 @@ func ScanPackage(r io.Reader) (string, error) {
 
 // ScanImports gets all import statements from a Java file and stops reading after the
 // import block.
-func ScanImports(r io.Reader) []string {
-	scanner := bufio.NewScanner(r)
-
+func ScanImports(scanner *bufio.Scanner) ([]string, error) {
 	imports := make([]string, 0)
 	for scanner.Scan() {
 		statements := strings.Split(scanner.Text(), ";")
@@ -57,6 +52,7 @@ func ScanImports(r io.Reader) []string {
 			// actual reading
 			item := strings.TrimPrefix(stmt, "import ")
 			item = strings.TrimPrefix(item, "static ")
+
 			imports = append(imports, item)
 		}
 

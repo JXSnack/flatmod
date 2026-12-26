@@ -21,10 +21,15 @@ type File struct {
 // NewFileFromReader makes a new File struct based on the content of a Java file.
 func NewFileFromReader(path string, reader io.Reader) File {
 	file := File{Path: path, Access: make([]Package, 0)}
+	scanner := bufio.NewScanner(reader)
 
 	// make access
 	takenNames := make([]string, 0)
-	for _, imp := range ScanImports(reader) {
+	scannedImports, err := ScanImports(scanner)
+	if err != nil {
+		return file, fmt.Errorf("making file %s: %w", path, err)
+	}
+	for _, imp := range scannedImports {
 		splitImp := strings.Split(imp, ".")
 
 		// no duplicates
@@ -32,12 +37,13 @@ func NewFileFromReader(path string, reader io.Reader) File {
 		if slices.Contains(takenNames, name) {
 			continue
 		}
+		takenNames = append(takenNames, name)
 
 		// add package access
 		file.Access = append(file.Access, Package{Name: name})
 	}
 
-	return file
+	return file, nil
 }
 
 // FindFiles finds all files belonging to a project defined in a modfile. Restrictions set by
