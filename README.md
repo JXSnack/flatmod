@@ -8,7 +8,8 @@
 
 > [!IMPORTANT]
 > Flatmod is still in development and undergoing changes, however none of them should break your
-> architecture if you decide to use it. It is stable enough to try.
+> code if you decide to use it. It is stable enough to try, but shouldn't be something you 
+> depend on.
 
 An opinionated reimagination of the Minecraft modding toolchain, to ease coordination of
 multiple developers on small projects and streamline multiloader development. It's designed for
