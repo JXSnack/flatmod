@@ -40,14 +40,20 @@ func TestIsNewerThan(t *testing.T) {
 		a, b string
 		want bool
 	}{
+		// basic versions
 		{"v2.0.0", "v1.9.9", true},
 		{"v1.10.0", "v1.9.0", true},
 		{"v1.0.2", "v1.0.1", true},
 		{"v1.0.0", "v1.0.0", false},
 		{"v1.0.0", "v2.0.0", false},
 
+		// full version is newer than prerelease
 		{"v1.0.0", "v1.0.0-beta", true},
 		{"v1.0.0-beta", "v1.0.0", false},
+
+		// prereleases are crazy
+		{"v1.0.0-foo", "v1.0.0-bar", false},
+		{"v1.0.1-foo", "v1.0.0-bar", true},
 	}
 
 	for _, tt := range tests {
