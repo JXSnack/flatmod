@@ -69,7 +69,9 @@ func FindFiles(file *modfile.File, wd string) ([]File, error) {
 
 		// skip files in ignored paths
 		for _, ignored := range file.IgnoredPaths {
-			if strings.HasPrefix(path, filepath.FromSlash(ignored)) {
+			ignored = filepath.Clean(filepath.FromSlash(ignored))
+
+			if path == ignored || strings.HasPrefix(path, ignored+string(filepath.Separator)) {
 				return nil
 			}
 		}
