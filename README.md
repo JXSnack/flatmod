@@ -28,7 +28,7 @@ Usage can be found at [wiki.snackbag.net/flatmod](https://wiki.snackbag.net/flat
 
 ## Planned features
 
-- Manual IntelliJ directory marking or similar project-related changes
+- Nondestructive IntelliJ config generator
 - Run with debugger
 - Java comment preprocessor
 - Multiversion support
