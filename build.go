@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/JXSnack/flatmod/gradle"
+	"github.com/flatmod/flatmod/gradle"
 )
 
 var BuildCommand = flag.NewFlagSet("build", flag.ExitOnError)

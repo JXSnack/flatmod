@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/helper"
 )
 
 // memCache maps cache paths to their content to avoid unnecessary reading

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"github.com/JXSnack/flatmod/maven"
+	"github.com/flatmod/flatmod/maven"
 )
 
 func applyMavenInstruction(file *File, body string) error {

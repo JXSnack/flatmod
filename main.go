@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/follow"
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/lint"
-	"github.com/JXSnack/flatmod/modfile"
-	"github.com/JXSnack/flatmod/updater"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/follow"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/lint"
+	"github.com/flatmod/flatmod/modfile"
+	"github.com/flatmod/flatmod/updater"
 )
 
 func main() {

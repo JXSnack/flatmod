@@ -4,9 +4,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cyclic"
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/modfile"
+	"github.com/flatmod/flatmod/cyclic"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/modfile"
 )
 
 // Lint lints the given files and returns a list of errors

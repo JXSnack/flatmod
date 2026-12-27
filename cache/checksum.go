@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/helper"
 )
 
 // cachedChecksums stores checksums that were accessed previously and

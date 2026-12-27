@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/dependency/gitprovider"
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/version"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/dependency/gitprovider"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/version"
 )
 
 type Git struct{}

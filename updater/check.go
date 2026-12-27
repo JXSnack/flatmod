@@ -5,8 +5,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/helper"
 )
 
 // GetUpdate sends an hourly cached request to the specified url and unmarshals

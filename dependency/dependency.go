@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/JXSnack/flatmod/version"
+	"github.com/flatmod/flatmod/version"
 )
 
 type Dependency struct {

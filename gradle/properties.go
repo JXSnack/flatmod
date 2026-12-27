@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/JXSnack/flatmod/dependency"
+	"github.com/flatmod/flatmod/dependency"
 )
 
 func FillProperties(w *Workspace, text string) string {

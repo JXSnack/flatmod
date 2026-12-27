@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/JXSnack/flatmod/modfile"
+	"github.com/flatmod/flatmod/modfile"
 )
 
 // File represents a minimal version of a Java source file

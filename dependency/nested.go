@@ -3,7 +3,7 @@ package dependency
 import (
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/version"
+	"github.com/flatmod/flatmod/version"
 )
 
 type NestedVendor struct {

@@ -13,8 +13,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/helper"
 	"github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/config"
 	"github.com/go-git/go-git/v5/plumbing"

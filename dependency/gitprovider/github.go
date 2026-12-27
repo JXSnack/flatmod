@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/JXSnack/flatmod/version"
+	"github.com/flatmod/flatmod/version"
 )
 
 var ReGitHubRepo = regexp.MustCompile(`github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)`)

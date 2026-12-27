@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/helper"
 )
 
 func FillProperties(file *File, text string, facet string) string {

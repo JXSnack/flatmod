@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/helper"
 )
 
 func Write(path string, checksum [16]byte, data []byte) error {

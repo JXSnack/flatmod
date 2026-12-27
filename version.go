@@ -6,7 +6,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/JXSnack/flatmod/updater"
+	"github.com/flatmod/flatmod/updater"
 )
 
 var VersionCommand = flag.NewFlagSet("version", flag.ExitOnError)

@@ -3,7 +3,7 @@ package modfile
 import (
 	"fmt"
 
-	"github.com/JXSnack/flatmod/dependency"
+	"github.com/flatmod/flatmod/dependency"
 )
 
 func applyRequireInstruction(file *File, body string) error {

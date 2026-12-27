@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/helper"
 )
 
 var CleanCommand = flag.NewFlagSet("clean", flag.ExitOnError)

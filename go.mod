@@ -1,4 +1,4 @@
-module github.com/JXSnack/flatmod
+module github.com/flatmod/flatmod
 
 go 1.26.0
 

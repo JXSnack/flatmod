@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/JXSnack/flatmod/idea"
+	"github.com/flatmod/flatmod/idea"
 )
 
 // ExecGradlew executes a gradle command on the Workspace.

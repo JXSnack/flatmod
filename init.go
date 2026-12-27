@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/dependency"
-	"github.com/JXSnack/flatmod/follow"
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/maven"
-	"github.com/JXSnack/flatmod/modfile"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/dependency"
+	"github.com/flatmod/flatmod/follow"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/maven"
+	"github.com/flatmod/flatmod/modfile"
 )
 
 var InitCommand = flag.NewFlagSet("init", flag.ExitOnError)

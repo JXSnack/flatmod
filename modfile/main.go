@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/JXSnack/flatmod/dependency"
-	"github.com/JXSnack/flatmod/maven"
+	"github.com/flatmod/flatmod/dependency"
+	"github.com/flatmod/flatmod/maven"
 )
 
 // TODO: multiple resource directories

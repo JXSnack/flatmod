@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/dependency"
-	"github.com/JXSnack/flatmod/helper"
+	"github.com/flatmod/flatmod/cache"
+	"github.com/flatmod/flatmod/dependency"
+	"github.com/flatmod/flatmod/helper"
 )
 
 // DownloadLocalDeps downloads local dependencies and returns an error if any dependency

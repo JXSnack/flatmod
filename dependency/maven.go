@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/version"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/version"
 )
 
 type Maven struct {

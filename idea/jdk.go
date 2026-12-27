@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/helper"
 	"github.com/beevik/etree"
+	"github.com/flatmod/flatmod/helper"
 )
 
 // GetJDK tries to find the JDK based on the IntelliJ configuration. If something goes

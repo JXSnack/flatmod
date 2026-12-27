@@ -1,6 +1,6 @@
 package gitprovider
 
-import "github.com/JXSnack/flatmod/version"
+import "github.com/flatmod/flatmod/version"
 
 type ReleaseProvider interface {
 	GetRelease(link string, version version.Semantic) (Release, error)

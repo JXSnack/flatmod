@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/gradle"
-	"github.com/JXSnack/flatmod/idea"
+	"github.com/flatmod/flatmod/gradle"
+	"github.com/flatmod/flatmod/idea"
 )
 
 var IdeaCommand = flag.NewFlagSet("idea", flag.ExitOnError)

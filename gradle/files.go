@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/follow"
+	"github.com/flatmod/flatmod/follow"
 	cp "github.com/otiai10/copy"
 )
 

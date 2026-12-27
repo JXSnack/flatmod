@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/JXSnack/flatmod/dependency"
-	"github.com/JXSnack/flatmod/maven"
-	"github.com/JXSnack/flatmod/modfile"
+	"github.com/flatmod/flatmod/dependency"
+	"github.com/flatmod/flatmod/maven"
+	"github.com/flatmod/flatmod/modfile"
 )
 
 type Config struct {

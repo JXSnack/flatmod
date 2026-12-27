@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/JXSnack/flatmod/follow"
-	"github.com/JXSnack/flatmod/helper"
-	"github.com/JXSnack/flatmod/modfile"
+	"github.com/flatmod/flatmod/follow"
+	"github.com/flatmod/flatmod/helper"
+	"github.com/flatmod/flatmod/modfile"
 )
 
 type Workspace struct {
