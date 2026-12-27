@@ -33,6 +33,10 @@ Usage can be found at [wiki.snackbag.net/flatmod](https://wiki.snackbag.net/flat
 - Java comment preprocessor
 - Multiversion support
 
+## Made with Flatmod
+
+- [flattools](https://github.com/JXSnack/flattools) - Development QOL for flat multiloader development
+
 ## Honorable mentions
 
 [@ThePinkPotato](https://github.com/ThePinkPotato/) for the icon and human intelligence banner
