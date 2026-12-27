@@ -23,22 +23,20 @@ type File struct {
 // NewFileFromReader makes a new File struct based on the content of a Java file.
 func NewFileFromReader(path string, reader io.Reader) (File, error) {
 	file := File{Path: path, Access: make([]Package, 0)}
-	scanner := bufio.NewScanner(reader)
+	parser := NewJavaParser(reader)
 
-	// get package
-	var err error
-	file.Package, err = ScanPackage(scanner)
-	if err != nil {
-		return file, fmt.Errorf("making file %s: %w", path, err)
+	for parser.Advance() {
 	}
 
-	// make access and ignore double package imports
+	if parser.Err != nil {
+		return file, fmt.Errorf("making file: %s: %w", path, parser.Err)
+	}
+
+	// only package imports
+	file.Package = parser.Package
+
 	takenNames := make([]string, 0)
-	scannedImports, err := ScanImports(scanner)
-	if err != nil {
-		return file, fmt.Errorf("making file %s: %w", path, err)
-	}
-	for _, imp := range scannedImports {
+	for _, imp := range parser.Imports {
 		splitImp := strings.Split(imp, ".")
 
 		// no duplicates

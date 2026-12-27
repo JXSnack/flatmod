@@ -19,6 +19,9 @@ func Generate() {
 		os.Exit(1)
 	}
 
+	// Lint
+	Lint(file, path)
+
 	// make workspace
 	workspace, err := gradle.NewWorkspace(file)
 	if err != nil {
