@@ -7,10 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/JXSnack/flatmod/cache"
-	"github.com/JXSnack/flatmod/dependency"
 	"github.com/JXSnack/flatmod/gradle"
-	"github.com/JXSnack/flatmod/helper"
 	"github.com/JXSnack/flatmod/idea"
 )
 
@@ -45,22 +42,10 @@ func Idea() {
 	}
 
 	// download local dependencies
-	ctx := dependency.DownloadContext{Facet: cfg.FacetPlatform}
-	for _, dep := range workspace.File.Dependencies {
-		if !dep.Vendor.ShouldDownload() {
-			continue
-		}
-
-		_, err = cache.Read(filepath.Join("libraries", dep.Filename(cfg.FacetPlatform)+".jar"),
-			helper.ZeroSum(), func() ([]byte, error) {
-				fmt.Printf("flatmod: downloading %q (%s)\n", dep.Link, dep.Version.String())
-				return dep.Vendor.DownloadJar(dep.Link, dep.Version, ctx)
-			},
-		)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "flatmod: failed to download %q: %v\n", dep.Link, err)
-			os.Exit(1)
-		}
+	err = workspace.DownloadLocalDeps()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
+		os.Exit(1)
 	}
 
 	// get minecraft & jars

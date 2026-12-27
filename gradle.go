@@ -35,6 +35,13 @@ func Gradle() {
 		os.Exit(1)
 	}
 
+	// download local dependencies
+	err = workspace.DownloadLocalDeps()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
+		os.Exit(1)
+	}
+
 	// execute command
 	err = workspace.ExecGradlew(GradleCommand.Args())
 	if err != nil {
