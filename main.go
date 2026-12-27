@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/JXSnack/flatmod/cache"
@@ -146,8 +147,10 @@ func PathFlag(set *flag.FlagSet) *string {
 }
 
 // Lint does linting and kills itself on any errors
-func Lint(file *modfile.File, wd *string) {
-	fmtErrs, err := lint.LintModfile(file, *wd)
+func Lint(file *modfile.File) {
+	wd := filepath.Dir(file.Path)
+
+	fmtErrs, err := lint.LintModfile(file, wd)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "flatmod: linting: %v\n", err)
 		os.Exit(1)

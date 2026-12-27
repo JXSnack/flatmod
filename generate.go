@@ -20,7 +20,7 @@ func Generate() {
 	}
 
 	// Lint
-	Lint(file, path)
+	Lint(file)
 
 	// make workspace
 	workspace, err := gradle.NewWorkspace(file)

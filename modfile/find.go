@@ -3,6 +3,7 @@ package modfile
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -35,7 +36,7 @@ func Find(path string) (*File, error) {
 			if strings.HasSuffix(path, ".fmod") {
 				return nil, fmt.Errorf("multiple .fmod files found")
 			}
-			path = entry.Name()
+			path = filepath.Join(path, entry.Name())
 		}
 
 		if !strings.HasSuffix(path, ".fmod") {

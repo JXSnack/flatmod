@@ -17,5 +17,5 @@ func Check() {
 	}
 
 	// lint
-	Lint(file, path)
+	Lint(file)
 }
