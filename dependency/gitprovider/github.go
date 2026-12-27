@@ -48,6 +48,10 @@ func (p GitHubProvider) GetRelease(link string, version version.Semantic) (Relea
 
 	// find release
 	for _, r := range j {
+		if r.Tag != version.String() {
+			continue
+		}
+
 		// convert to release
 		release := Release{
 			Tag:    r.Tag,
