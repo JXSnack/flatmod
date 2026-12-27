@@ -48,5 +48,12 @@ func ParseLink(link string) (Vendor, string, error) {
 		vendor = Git{}
 	}
 
+	if vendor.Identifier() == (Git{}).Identifier() {
+		// ensure it's the correct format
+		if amount := strings.Count(link, "/"); amount < 1 {
+			return nil, "", fmt.Errorf("git dependency must be formatted <owner>/<repo>")
+		}
+	}
+
 	return vendor, parts[1], nil
 }
