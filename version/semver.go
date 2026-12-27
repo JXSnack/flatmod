@@ -38,6 +38,10 @@ func (s Semantic) IsNewerThan(version Version) bool {
 		return s.Patch > other.Patch
 	}
 
+	if s.PreRelease == "" && other.PreRelease != "" {
+		return true
+	}
+
 	return false
 }
 
