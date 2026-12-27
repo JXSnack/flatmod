@@ -2,6 +2,7 @@ package lint
 
 import (
 	"bufio"
+	"fmt"
 	"io"
 	"strings"
 )
@@ -51,6 +52,7 @@ func (p *JavaParser) Advance() bool {
 			buf = ""
 		}
 
+		fmt.Println(buf)
 		// check if in comment
 		buf = p.updateCommentStatus(buf)
 		if p.InComment {
@@ -92,10 +94,9 @@ func (p *JavaParser) updateCommentStatus(buf string) string {
 			p.InComment = strings.Contains(buf, "//")
 		case CommentMulti:
 			p.InComment = !strings.HasSuffix(buf, "*/")
-		}
-
-		if !p.InComment {
-			buf = ""
+			if !p.InComment {
+				buf = ""
+			}
 		}
 	} else {
 		if strings.HasSuffix(buf, "//") {
