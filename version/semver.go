@@ -6,7 +6,7 @@ import (
 	"strconv"
 )
 
-var SemanticPattern = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)(-.+)?$`)
+var SemanticPattern = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)(-(.+))?$`)
 
 type Semantic struct {
 	Major int
@@ -81,6 +81,6 @@ func ParseSemantic(version string) (Semantic, bool) {
 		Major:      major,
 		Minor:      minor,
 		Patch:      patch,
-		PreRelease: match[4],
+		PreRelease: match[5],
 	}, true
 }
