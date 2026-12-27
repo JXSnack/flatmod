@@ -58,7 +58,8 @@ func Idea() {
 			},
 		)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "flatmod: failed to download %q: %v", dep.Link, err)
+			fmt.Fprintf(os.Stderr, "flatmod: failed to download %q: %v\n", dep.Link, err)
+			os.Exit(1)
 		}
 	}
 
