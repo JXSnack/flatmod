@@ -63,6 +63,10 @@ func FindFiles(file *modfile.File, wd string) ([]File, error) {
 	files := make([]File, 0)
 
 	err := filepath.WalkDir(wd, func(path string, d fs.DirEntry, err error) error {
+		if strings.HasPrefix(path, ".") {
+			return nil
+		}
+
 		// skip files in ignored paths
 		for _, ignored := range file.IgnoredPaths {
 			if strings.HasPrefix(path, filepath.FromSlash(ignored)) {

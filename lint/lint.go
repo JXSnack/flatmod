@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/JXSnack/flatmod/cyclic"
+	"github.com/JXSnack/flatmod/helper"
 	"github.com/JXSnack/flatmod/modfile"
 )
 
@@ -30,25 +31,27 @@ func Lint(files []File) []string {
 	}
 
 	// check for cyclic imports
-	cycles := cyclic.FindCycles(packageAccess)
-	for _, cycle := range cycles {
-		fmtErr := strings.Builder{}
-		fmtErr.WriteString("package ")
-		fmtErr.WriteString(cycle.Origin())
-		fmtErr.WriteString("\n")
-
-		for i, part := range cycle[1:] {
-			fmtErr.WriteString("\timports ")
-			fmtErr.WriteString(part)
-
-			// if last (2 because we start at 1 + accounting that len itself starts at 1)
-			if i == len(cycle)-2 {
-				fmtErr.WriteString(": import cycle not allowed")
-			}
+	if !helper.IgnoreCycles {
+		cycles := cyclic.FindCycles(packageAccess)
+		for _, cycle := range cycles {
+			fmtErr := strings.Builder{}
+			fmtErr.WriteString("package ")
+			fmtErr.WriteString(cycle.Origin())
 			fmtErr.WriteString("\n")
-		}
 
-		errs = append(errs, fmtErr.String())
+			for i, part := range cycle[1:] {
+				fmtErr.WriteString("\timports ")
+				fmtErr.WriteString(part)
+
+				// if last (2 because we start at 1 + accounting that len itself starts at 1)
+				if i == len(cycle)-2 {
+					fmtErr.WriteString(": import cycle not allowed")
+				}
+				fmtErr.WriteString("\n")
+			}
+
+			errs = append(errs, fmtErr.String())
+		}
 	}
 
 	return errs

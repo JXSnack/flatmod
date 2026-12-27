@@ -23,6 +23,7 @@ func main() {
 	noCache := globalFlags.Bool("no-cache", false, "disable cache reading and writing")
 	noMemCache := globalFlags.Bool("no-mem-cache", false, "disables memory storage of the cache's filesystem lookups")
 	noUpdate := globalFlags.Bool("no-update", false, "disable update checking")
+	ignoreCycles := globalFlags.Bool("ignore-cycles", false, "ignore package import cycles")
 
 	// find command beginning
 	args := os.Args[1:]
@@ -61,6 +62,7 @@ func main() {
 	helper.ForceGitHTTPS = *gitHTTPS
 	helper.CacheEnabled = !*noCache
 	helper.MemCacheEnabled = !*noMemCache
+	helper.IgnoreCycles = *ignoreCycles
 
 	// check update
 	if !*noUpdate {
