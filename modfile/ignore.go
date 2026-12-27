@@ -11,6 +11,10 @@ func applyIgnoreInstruction(file *File, body string) error {
 	}
 
 	path := filepath.Clean(body)
+	if !filepath.IsLocal(path) {
+		return fmt.Errorf("ignore path tries to access something outside the project's scope")
+	}
+
 	file.IgnoredPaths = append(file.IgnoredPaths, path)
 
 	return nil
