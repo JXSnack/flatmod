@@ -2,7 +2,6 @@ package lint
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -52,7 +51,6 @@ func (p *JavaParser) Advance() bool {
 			buf = ""
 		}
 
-		fmt.Println(buf)
 		// check if in comment
 		buf = p.updateCommentStatus(buf)
 		if p.InComment {
