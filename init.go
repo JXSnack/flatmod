@@ -114,12 +114,10 @@ func Init() {
 		}
 
 		// don't overwrite files without permission
-		if *merge {
-			if _, err := os.Stat(target); err == nil {
-				overwrite := helper.InputBoolf("The follow wants to overwrite the existing file %q. Overwrite it? (y/n): ", target)
-				if !overwrite {
-					continue
-				}
+		if _, err := os.Stat(target); err == nil {
+			overwrite := helper.InputBoolf("The follow wants to overwrite the existing file %q. Overwrite it? (y/n): ", target)
+			if !overwrite {
+				continue
 			}
 		}
 
