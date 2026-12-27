@@ -1,7 +1,6 @@
 package lint
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 
@@ -11,7 +10,6 @@ import (
 
 // Lint lints the given files and returns a list of errors
 func Lint(files []File) []string {
-	fmt.Println(files)
 	errs := make([]string, 0)
 
 	// cyclic import checking
