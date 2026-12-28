@@ -103,3 +103,23 @@ func FindFiles(file *modfile.File, wd string) ([]File, error) {
 
 	return files, nil
 }
+
+// GetPackagesFromFiles formats all package accesses from an array of files into a map
+func GetPackagesFromFiles(files []File) map[string][]string {
+	packageAccess := make(map[string][]string)
+	for _, file := range files {
+		if _, ok := packageAccess[file.Package]; !ok {
+			packageAccess[file.Package] = make([]string, 0)
+		}
+
+		for _, access := range file.Access {
+			if slices.Contains(packageAccess[file.Package], access.Name) {
+				continue
+			}
+
+			packageAccess[file.Package] = append(packageAccess[file.Package], access.Name)
+		}
+	}
+
+	return packageAccess
+}

@@ -2,6 +2,7 @@ package modfile
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/flatmod/flatmod/dependency"
@@ -21,6 +22,24 @@ type File struct {
 	Dependencies []dependency.Dependency
 	Mavens       []maven.Repo
 	IgnoredPaths []string // IgnoredPaths are the source paths that are not included when generating the workspace
+}
+
+func (f *File) Wd() string {
+	return filepath.Dir(f.Path)
+}
+
+func (f *File) CheckValidity() (bool, []string) {
+	problems := make([]string, 0)
+
+	if f.Group == "" {
+		problems = append(problems, fmt.Sprintf("%s: missing group", f.Path))
+	}
+
+	if f.Follow == "" {
+		problems = append(problems, fmt.Sprintf("%s: missing follow", f.Path))
+	}
+
+	return len(problems) == 0, problems
 }
 
 func Read(data []byte, path string) (*File, []error) {
@@ -79,18 +98,4 @@ func Read(data []byte, path string) (*File, []error) {
 
 func wrapErr(path string, line int, err error) error {
 	return fmt.Errorf("%s:%d: %w", path, line, err)
-}
-
-func (f *File) CheckValidity() (bool, []string) {
-	problems := make([]string, 0)
-
-	if f.Group == "" {
-		problems = append(problems, fmt.Sprintf("%s: missing group", f.Path))
-	}
-
-	if f.Follow == "" {
-		problems = append(problems, fmt.Sprintf("%s: missing follow", f.Path))
-	}
-
-	return len(problems) == 0, problems
 }

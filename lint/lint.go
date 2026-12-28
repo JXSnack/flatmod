@@ -1,12 +1,10 @@
 package lint
 
 import (
-	"slices"
 	"strings"
 
 	"github.com/flatmod/flatmod/cyclic"
 	"github.com/flatmod/flatmod/helper"
-	"github.com/flatmod/flatmod/modfile"
 )
 
 // Lint lints the given files and returns a list of errors
@@ -14,23 +12,7 @@ func Lint(files []File) []string {
 	errs := make([]string, 0)
 
 	// cyclic import checking
-	// note all package accesses
-	packageAccess := make(map[string][]string)
-	for _, file := range files {
-		if _, ok := packageAccess[file.Package]; !ok {
-			packageAccess[file.Package] = make([]string, 0)
-		}
-
-		for _, access := range file.Access {
-			if slices.Contains(packageAccess[file.Package], access.Name) {
-				continue
-			}
-
-			packageAccess[file.Package] = append(packageAccess[file.Package], access.Name)
-		}
-	}
-
-	// check for cyclic imports
+	packageAccess := GetPackagesFromFiles(files)
 	if !helper.IgnoreCycles {
 		cycles := cyclic.FindCycles(packageAccess)
 		for _, cycle := range cycles {
@@ -55,14 +37,4 @@ func Lint(files []File) []string {
 	}
 
 	return errs
-}
-
-// LintModfile uses Lint but removes a little boilerplate
-func LintModfile(file *modfile.File, wd string) ([]string, error) {
-	javaFiles, err := FindFiles(file, wd)
-	if err != nil {
-		return nil, err
-	}
-
-	return Lint(javaFiles), nil
 }

@@ -148,13 +148,13 @@ func PathFlag(set *flag.FlagSet) *string {
 
 // Lint does linting and kills itself on any errors
 func Lint(file *modfile.File) {
-	wd := filepath.Dir(file.Path)
-
-	fmtErrs, err := lint.LintModfile(file, wd)
+	files, err := lint.FindFiles(file, file.Wd())
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "flatmod: linting: %v\n", err)
+		fmt.Fprintf(os.Stderr, "flatmod: finding files: %v\n", err)
 		os.Exit(1)
 	}
+
+	fmtErrs := lint.Lint(files)
 	for _, fmtErr := range fmtErrs {
 		fmt.Fprintf(os.Stderr, "%s\n", fmtErr)
 	}
