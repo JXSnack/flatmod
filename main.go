@@ -4,7 +4,6 @@ import (
 	"flag"
 	"fmt"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/flatmod/flatmod/cache"
@@ -44,8 +43,9 @@ func main() {
 		fmt.Println()
 		fmt.Println("All commands:")
 		fmt.Println("\tbuild\tbuilds the mod")
-		fmt.Println("\tcheck\tread configuration files for errors")
+		fmt.Println("\tcheck\tlint the code")
 		fmt.Println("\tclean\tremove cached files")
+		fmt.Println("\tdocs\tcreate a collection of documentation")
 		fmt.Println("\tgen\tmanually create the gradle workspace")
 		fmt.Println("\tgradle\trun gradle command")
 		fmt.Println("\tidea\tupdate IntelliJ configuration")
@@ -89,6 +89,8 @@ func main() {
 		Check()
 	case "clean":
 		Clean()
+	case "docs":
+		Docs()
 	case "gen":
 		Generate()
 	case "gradle":
