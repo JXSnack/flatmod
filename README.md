@@ -3,7 +3,7 @@
 <h1 align="center">flatmod
 
 <a href="https://wiki.snackbag.net/w/flatmod"><img src="https://img.shields.io/badge/documentation-in_progress-red"></a>
-<a href="https://github.com/JXSnack/flatmod-ij"><img src="https://img.shields.io/badge/intellij_plugin-in_progress-red?logo=github"></a>
+<a href="https://github.com/flatmod/plugin"><img src="https://img.shields.io/badge/intellij_plugin-available-green?logo=github"></a>
 </h1>
 
 > [!IMPORTANT]
