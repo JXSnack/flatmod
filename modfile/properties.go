@@ -8,7 +8,7 @@ import (
 	"github.com/flatmod/flatmod/helper"
 )
 
-func FillProperties(file *File, text string, facet string) string {
+func FillProperties(file *File, text string) string {
 	wd, err := os.Getwd()
 	if err != nil {
 		panic(err)

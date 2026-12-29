@@ -114,6 +114,7 @@ func Init() {
 		}
 
 		// don't overwrite files without permission
+		target = modfile.FillProperties(file, target)
 		if _, err := os.Stat(target); err == nil {
 			overwrite := helper.InputBoolf("The follow wants to overwrite the existing file %q. Overwrite it? (y/n): ", target)
 			if !overwrite {
@@ -123,8 +124,7 @@ func Init() {
 
 		// write
 		os.MkdirAll(filepath.Dir(target), 0700)
-		target = modfile.FillProperties(file, target, cfg.FacetPlatform)
-		data = []byte(modfile.FillProperties(file, string(data), cfg.FacetPlatform))
+		data = []byte(modfile.FillProperties(file, string(data)))
 		err = os.WriteFile(target, data, 0644)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "flatmod: %v", err)
