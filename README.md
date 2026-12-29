@@ -37,6 +37,8 @@ Usage can be found at [wiki.snackbag.net/flatmod](https://wiki.snackbag.net/flat
 ## Made with Flatmod
 
 - [flattools](https://github.com/JXSnack/flattools) - Development QOL for flat multiloader development
+- [Organized Creative](https://github.com/snackbag/organized-creative) - Reorganizes the creative 
+  inventory
 
 ## Honorable mentions
 
