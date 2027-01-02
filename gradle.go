@@ -12,6 +12,7 @@ var GradleCommand = flag.NewFlagSet("gradle", flag.ExitOnError)
 
 func Gradle() {
 	path := PathFlag(GradleCommand)
+	reuseGenerated := ReuseGenerated(GradleCommand)
 	GradleCommand.Parse(os.Args[1:])
 
 	file, _ := GetMod(*path)
@@ -29,10 +30,17 @@ func Gradle() {
 		os.Exit(1)
 	}
 
-	err = workspace.Generate()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
-		os.Exit(1)
+	if !*reuseGenerated {
+		err = workspace.Generate()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
+			os.Exit(1)
+		}
+	} else {
+		if _, err := os.Stat(workspace.Dir()); err != nil {
+			fmt.Fprintf(os.Stderr, "flatmod: there is no workspace at %q to reuse\n", workspace.Dir())
+			os.Exit(1)
+		}
 	}
 
 	// download local dependencies

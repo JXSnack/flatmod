@@ -12,6 +12,7 @@ var BuildCommand = flag.NewFlagSet("build", flag.ExitOnError)
 
 func Build() {
 	path := PathFlag(BuildCommand)
+	reuseGenerated := ReuseGenerated(BuildCommand)
 	out := BuildCommand.String("o", "", "output name for jar")
 	BuildCommand.Parse(os.Args[1:])
 
@@ -30,10 +31,17 @@ func Build() {
 		os.Exit(1)
 	}
 
-	err = workspace.Generate()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
-		os.Exit(1)
+	if !*reuseGenerated {
+		err = workspace.Generate()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "flatmod: %v\n", err)
+			os.Exit(1)
+		}
+	} else {
+		if _, err := os.Stat(workspace.Dir()); err != nil {
+			fmt.Fprintf(os.Stderr, "flatmod: there is no workspace at %q to reuse\n", workspace.Dir())
+			os.Exit(1)
+		}
 	}
 
 	// download local dependencies

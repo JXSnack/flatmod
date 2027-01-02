@@ -148,6 +148,10 @@ func PathFlag(set *flag.FlagSet) *string {
 	return set.String("p", "", "the path to the flatmod file in case of multiple files")
 }
 
+func ReuseGenerated(set *flag.FlagSet) *bool {
+	return set.Bool("reuse-generated", false, "reuse existing .flatmod/generated instead regenerating")
+}
+
 // Lint does linting and kills itself on any errors
 func Lint(file *modfile.File) {
 	files, err := lint.FindFiles(file, file.Wd())
